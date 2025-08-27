@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CivicPulse - Democracy in Action | Nepal</title>
+    <meta name="description" content="CivicPulse empowers Nepali citizens to voice community issues, participate in democratic processes, and create positive change through civic engagement.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    
+    <!-- Google Fonts - Inter for clean, modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- TailwindCSS CDN for rapid development -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- TailwindCSS Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            300: '#c4b5fd',
+                            400: '#a78bfa',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#2e1065'
+                        },
+                        'primary-dark': '#6d28d9',
+                        'primary-light': '#a78bfa'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    },
+                    animation: {
+                        'slide-down': 'slideDown 0.3s ease-out',
+                        'slide-up': 'slideUp 0.3s ease-out',
+                        'fade-in': 'fadeIn 0.3s ease-out',
+                        'scale-in': 'scaleIn 0.2s ease-out'
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Custom CSS for animations and dark mode -->
+    <style>
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #7c3aed;
+            border-radius: 3px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6d28d9;
+        }
+        
+        /* Smooth transitions */
+        * {
+            transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+        }
+        
+        /* iOS-style toggle switch */
+        .toggle-switch {
+            width: 48px;
+            height: 28px;
+            background: #e5e7eb;
+            border-radius: 14px;
+            position: relative;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        
+        .toggle-switch.active {
+            background: #7c3aed;
+        }
+        
+        .toggle-knob {
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 12px;
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .toggle-switch.active .toggle-knob {
+            transform: translateX(20px);
+        }
+        
+        /* Menu backdrop blur */
+        .menu-backdrop {
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+    </style>
+</head>
+<body class="h-full bg-gradient-to-br from-white via-purple-50 to-blue-50 dark:from-gray-900 dark:via-purple-900/20 dark:to-blue-900/20 font-sans">
+    
+    <!-- Menu Button (Top-Right) -->
+    <div class="fixed top-6 right-6 z-50">
+        <button id="menuToggle" class="bg-white dark:bg-gray-800 hover:bg-purple-50 dark:hover:bg-gray-700 text-gray-700 dark:text-gray-200 p-3 rounded-full shadow-lg transition-all duration-300 hover:scale-105 hover:shadow-xl border border-gray-200 dark:border-gray-600">
+            <i id="menuIcon" class="fas fa-bars text-lg"></i>
+        </button>
+    </div>
+    
+    <!-- Sliding Menu Overlay -->
+    <div id="menuOverlay" class="fixed inset-0 z-40 bg-black/50 menu-backdrop opacity-0 invisible transition-all duration-300"></div>
+    
+    <!-- Sliding Menu -->
+    <div id="slidingMenu" class="fixed top-0 right-0 w-80 h-full bg-white dark:bg-gray-800 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 ease-out">
+        <div class="p-6 h-full flex flex-col">
+            <!-- Menu Header -->
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-xl font-bold text-gray-800 dark:text-white">Menu</h2>
+                <button id="menuClose" class="text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200 transition-colors">
+                    <i class="fas fa-times text-lg"></i>
+                </button>
+            </div>
+            
+            <!-- Navigation Links -->
+            <nav class="flex-1">
+                <ul class="space-y-2">
+                    <li>
+                        <a href="#home" class="menu-link flex items-center py-3 px-4 text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 group">
+                            <i class="fas fa-home mr-3 text-purple-600 dark:text-purple-400"></i>
+                            <span class="font-medium">Home</span>
+                            <i class="fas fa-chevron-right ml-auto text-gray-400 group-hover:text-purple-600 transition-colors"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#about" class="menu-link flex items-center py-3 px-4 text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 group">
+                            <i class="fas fa-info-circle mr-3 text-purple-600 dark:text-purple-400"></i>
+                            <span class="font-medium">About</span>
+                            <i class="fas fa-chevron-right ml-auto text-gray-400 group-hover:text-purple-600 transition-colors"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#register" class="menu-link flex items-center py-3 px-4 text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 group">
+                            <i class="fas fa-user-plus mr-3 text-purple-600 dark:text-purple-400"></i>
+                            <span class="font-medium">Register</span>
+                            <i class="fas fa-chevron-right ml-auto text-gray-400 group-hover:text-purple-600 transition-colors"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#login" class="menu-link flex items-center py-3 px-4 text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 group">
+                            <i class="fas fa-sign-in-alt mr-3 text-purple-600 dark:text-purple-400"></i>
+                            <span class="font-medium">Login</span>
+                            <i class="fas fa-chevron-right ml-auto text-gray-400 group-hover:text-purple-600 transition-colors"></i>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#contact" class="menu-link flex items-center py-3 px-4 text-gray-700 dark:text-gray-200 hover:bg-purple-50 dark:hover:bg-gray-700 rounded-lg transition-all duration-200 group">
+                            <i class="fas fa-envelope mr-3 text-purple-600 dark:text-purple-400"></i>
+                            <span class="font-medium">Contact Us</span>
+                            <i class="fas fa-chevron-right ml-auto text-gray-400 group-hover:text-purple-600 transition-colors"></i>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <!-- Dark Mode Toggle -->
+            <div class="mt-auto pt-6 border-t border-gray-200 dark:border-gray-600">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center">
+                        <i class="fas fa-moon mr-3 text-gray-600 dark:text-gray-400"></i>
+                        <span class="text-gray-700 dark:text-gray-200 font-medium">Dark Mode</span>
+                    </div>
+                    <div id="darkModeToggle" class="toggle-switch">
+                        <div class="toggle-knob"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main Content -->
+    <main class="min-h-screen">
+        
+        <!-- Hero Section -->
+        <section class="container mx-auto px-6 py-20">
+            <div class="text-center max-w-4xl mx-auto">
+                <!-- Logo/Brand -->
+                <div class="mb-8 animate-fade-in">
+                    <h1 class="text-5xl md:text-6xl font-bold text-gray-900 dark:text-white mb-4">
+                        Civic<span class="text-purple-600 dark:text-purple-400">Pulse</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 dark:text-gray-300 mb-6">
+                        Democracy in Action • नेपालको आवाज
+                    </p>
+                </div>
+                
+                <!-- Hero Content -->
+                <div class="animate-scale-in">
+                    <h2 class="text-3xl md:text-4xl font-bold text-gray-800 dark:text-gray-100 mb-6 leading-tight">
+                        Empowering Nepali Citizens to Voice Community Issues
+                    </h2>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
+                        Join thousands of citizens across Nepal in creating positive change. Report issues, engage in discussions, and track progress in your community through democratic participation.
+                    </p>
+                    
+                    <!-- CTA Buttons -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <button class="bg-purple-600 hover:bg-purple-700 text-white px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Get Started
+                        </button>
+                        <button class="border-2 border-purple-600 text-purple-600 dark:text-purple-400 hover:bg-purple-600 hover:text-white px-8 py-4 rounded-full font-semibold text-lg transition-all duration-300 hover:scale-105">
+                            <i class="fas fa-play-circle mr-2"></i>
+                            Watch Demo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section class="py-20 bg-white/80 dark:bg-gray-800/80">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h3 class="text-3xl font-bold text-gray-800 dark:text-white mb-4">
+                        Why Choose CivicPulse?
+                    </h3>
+                    <p class="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
+                        Built specifically for Nepal's diverse communities with features that matter to our democracy
+                    </p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- Feature 1 -->
+                    <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                        <div class="bg-purple-100 dark:bg-purple-800 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-users text-purple-600 dark:text-purple-400 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">
+                            Community Engagement
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Connect with neighbors, discuss local issues, and work together to find solutions that benefit everyone in your community.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 2 -->
+                    <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                        <div class="bg-purple-100 dark:bg-purple-800 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-vote-yea text-purple-600 dark:text-purple-400 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">
+                            Democratic Voting
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Vote on community issues, prioritize solutions, and ensure the most important problems get the attention they deserve.
+                        </p>
+                    </div>
+                    
+                    <!-- Feature 3 -->
+                    <div class="text-center p-6 rounded-2xl bg-gradient-to-br from-purple-50 to-blue-50 dark:from-purple-900/20 dark:to-blue-900/20 hover:shadow-lg transition-all duration-300 hover:scale-105">
+                        <div class="bg-purple-100 dark:bg-purple-800 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-chart-line text-purple-600 dark:text-purple-400 text-2xl"></i>
+                        </div>
+                        <h4 class="text-xl font-semibold text-gray-800 dark:text-white mb-3">
+                            Progress Tracking
+                        </h4>
+                        <p class="text-gray-600 dark:text-gray-300 leading-relaxed">
+                            Monitor the status of reported issues, see real progress updates, and celebrate when problems are resolved.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Stats Section -->
+        <section class="py-16">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="animate-fade-in">
+                        <div class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">50K+</div>
+                        <div class="text-gray-600 dark:text-gray-300 font-medium">Active Citizens</div>
+                    </div>
+                    <div class="animate-fade-in">
+                        <div class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">75+</div>
+                        <div class="text-gray-600 dark:text-gray-300 font-medium">Districts Covered</div>
+                    </div>
+                    <div class="animate-fade-in">
+                        <div class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">12K+</div>
+                        <div class="text-gray-600 dark:text-gray-300 font-medium">Issues Resolved</div>
+                    </div>
+                    <div class="animate-fade-in">
+                        <div class="text-4xl font-bold text-purple-600 dark:text-purple-400 mb-2">98%</div>
+                        <div class="text-gray-600 dark:text-gray-300 font-medium">User Satisfaction</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- CTA Section -->
+        <section class="py-20 bg-gradient-to-r from-purple-600 to-blue-600 dark:from-purple-800 dark:to-blue-800">
+            <div class="container mx-auto px-6 text-center">
+                <h3 class="text-3xl md:text-4xl font-bold text-white mb-6">
+                    Ready to Make a Difference?
+                </h3>
+                <p class="text-xl text-purple-100 mb-8 max-w-2xl mx-auto">
+                    Join the movement of active citizens creating positive change across Nepal. Your voice matters.
+                </p>
+                <button class="bg-white text-purple-600 px-8 py-4 rounded-full font-semibold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                    <i class="fas fa-user-plus mr-2"></i>
+                    Join CivicPulse Today
+                </button>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer class="bg-gray-900 dark:bg-black text-gray-300 py-12">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">CivicPulse</h4>
+                    <p class="text-sm leading-relaxed">
+                        Empowering democracy through citizen engagement across Nepal.
+                    </p>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Quick Links</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-purple-400 transition-colors">About Us</a></li>
+                        <li><a href="#features" class="hover:text-purple-400 transition-colors">Features</a></li>
+                        <li><a href="#contact" class="hover:text-purple-400 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Legal</h5>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#privacy" class="hover:text-purple-400 transition-colors">Privacy Policy</a></li>
+                        <li><a href="#terms" class="hover:text-purple-400 transition-colors">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h5 class="text-white font-semibold mb-4">Follow Us</h5>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition-colors">
+                            <i class="fab fa-facebook text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition-colors">
+                            <i class="fab fa-twitter text-xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-purple-400 transition-colors">
+                            <i class="fab fa-instagram text-xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm">
+                <p>&copy; 2024 CivicPulse. All rights reserved. Made with ❤️ for Nepal.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- React App Mount Point -->
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Hide static content when React loads -->
+    <script>
+        // Hide the static content once React loads
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const staticContent = document.querySelector('main');
+                const footer = document.querySelector('footer');
+                const menu = document.querySelector('#menuToggle');
+                const overlay = document.querySelector('#menuOverlay');
+                const slidingMenu = document.querySelector('#slidingMenu');
+                
+                if (staticContent) staticContent.style.display = 'none';
+                if (footer) footer.style.display = 'none';
+                if (menu) menu.style.display = 'none';
+                if (overlay) overlay.style.display = 'none';
+                if (slidingMenu) slidingMenu.style.display = 'none';
+            }, 100);
+        });
+    </script>
+    
+    <!-- Fallback JavaScript for Menu and Dark Mode (if React fails) -->
+    <script>
+        // DOM Elements
+        const menuToggle = document.getElementById('menuToggle');
+        const menuClose = document.getElementById('menuClose');
+        const menuOverlay = document.getElementById('menuOverlay');
+        const slidingMenu = document.getElementById('slidingMenu');
+        const menuIcon = document.getElementById('menuIcon');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const menuLinks = document.querySelectorAll('.menu-link');
+        
+        // Dark Mode State
+        let isDarkMode = localStorage.getItem('darkMode') === 'true';
+        
+        // Initialize Dark Mode
+        function initDarkMode() {
+            if (isDarkMode) {
+                document.documentElement.classList.add('dark');
+                darkModeToggle.classList.add('active');
+            } else {
+                document.documentElement.classList.remove('dark');
+                darkModeToggle.classList.remove('active');
+            }
+        }
+        
+        // Toggle Dark Mode
+        function toggleDarkMode() {
+            isDarkMode = !isDarkMode;
+            localStorage.setItem('darkMode', isDarkMode);
+            initDarkMode();
+        }
+        
+        // Open Menu
+        function openMenu() {
+            menuOverlay.classList.remove('opacity-0', 'invisible');
+            menuOverlay.classList.add('opacity-100', 'visible');
+            slidingMenu.classList.remove('translate-x-full');
+            slidingMenu.classList.add('translate-x-0');
+            menuIcon.classList.remove('fa-bars');
+            menuIcon.classList.add('fa-times');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        // Close Menu
+        function closeMenu() {
+            menuOverlay.classList.remove('opacity-100', 'visible');
+            menuOverlay.classList.add('opacity-0', 'invisible');
+            slidingMenu.classList.remove('translate-x-0');
+            slidingMenu.classList.add('translate-x-full');
+            menuIcon.classList.remove('fa-times');
+            menuIcon.classList.add('fa-bars');
+            document.body.style.overflow = '';
+        }
+        
+        // Event Listeners
+        menuToggle.addEventListener('click', openMenu);
+        menuClose.addEventListener('click', closeMenu);
+        menuOverlay.addEventListener('click', closeMenu);
+        darkModeToggle.addEventListener('click', toggleDarkMode);
+        
+        // Close menu when clicking links
+        menuLinks.forEach(link => {
+            link.addEventListener('click', closeMenu);
+        });
+        
+        // Close menu on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeMenu();
+            }
+        });
+        
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            initDarkMode();
+        });
+        
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
