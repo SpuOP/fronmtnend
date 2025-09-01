@@ -1,29 +1,8 @@
 # Dependencies
 node_modules
-.pnp
-.pnp.js
 
-# Testing
-coverage
-
-# Production
-dist
-build
-
-# Misc
-.DS_Store
+# Environment variables
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
 # Editor directories and files
 .vscode/*
@@ -35,5 +14,13 @@ yarn-error.log*
 *.sln
 *.sw?
 
-# Local Netlify folder
-.netlify
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS generated files
+.DS_Store
+Thumbs.db
